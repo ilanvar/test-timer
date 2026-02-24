@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pomodoro Timer — Focus & Flow</title>
+  <meta name="description" content="A sleek, modern Pomodoro timer to help you focus deeply and work in productive intervals." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated background blobs -->
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+
+  <main class="app" id="app">
+    <!-- Mode selector tabs -->
+    <nav class="mode-tabs" id="mode-tabs" aria-label="Timer mode">
+      <button class="mode-tab active" data-mode="work" id="tab-work">Focus</button>
+      <button class="mode-tab" data-mode="shortBreak" id="tab-shortBreak">Short Break</button>
+      <button class="mode-tab" data-mode="longBreak" id="tab-longBreak">Long Break</button>
+    </nav>
+
+    <!-- Timer ring -->
+    <div class="timer-container" id="timer-container">
+      <svg class="progress-ring" viewBox="0 0 260 260" id="progress-ring">
+        <circle class="progress-ring__bg" cx="130" cy="130" r="120" />
+        <circle class="progress-ring__fg" cx="130" cy="130" r="120" id="progress-circle" />
+      </svg>
+      <div class="timer-display">
+        <span class="timer-time" id="timer-time">25:00</span>
+        <span class="timer-label" id="timer-label">FOCUS TIME</span>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls" id="controls">
+      <button class="btn btn-secondary" id="btn-reset" aria-label="Reset timer" title="Reset">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+      </button>
+      <button class="btn btn-primary" id="btn-start" aria-label="Start timer">
+        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,3 20,12 6,21"/></svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="5" y="3" width="4" height="18"/><rect x="15" y="3" width="4" height="18"/></svg>
+      </button>
+      <button class="btn btn-secondary" id="btn-skip" aria-label="Skip to next session" title="Skip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+      </button>
+    </div>
+
+    <!-- Session tracker -->
+    <div class="session-tracker" id="session-tracker">
+      <span class="session-label">Sessions</span>
+      <div class="session-dots" id="session-dots">
+        <span class="session-dot" data-index="0"></span>
+        <span class="session-dot" data-index="1"></span>
+        <span class="session-dot" data-index="2"></span>
+        <span class="session-dot" data-index="3"></span>
+      </div>
+    </div>
+
+    <!-- Task input -->
+    <div class="task-area glass" id="task-area">
+      <input type="text" class="task-input" id="task-input" placeholder="What are you working on?" maxlength="80" autocomplete="off" />
+    </div>
+  </main>
+
+  <!-- Audio for notification -->
+  <audio id="alarm-sound" preload="auto">
+    <!-- We'll generate a beep via Web Audio API instead -->
+  </audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
